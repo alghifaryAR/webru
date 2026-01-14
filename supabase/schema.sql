@@ -247,10 +247,29 @@ CREATE INDEX idx_wishes_invitation_id ON wishes(invitation_id);
 -- =============================================
 
 -- Enable RLS on all tables
+ALTER TABLE profiles ENABLE ROW LEVEL SECURITY;
+ALTER TABLE cart_items ENABLE ROW LEVEL SECURITY;
 ALTER TABLE orders ENABLE ROW LEVEL SECURITY;
 ALTER TABLE invitations ENABLE ROW LEVEL SECURITY;
 ALTER TABLE guests ENABLE ROW LEVEL SECURITY;
 ALTER TABLE wishes ENABLE ROW LEVEL SECURITY;
+
+-- Policies for profiles
+CREATE POLICY "Users can view own profile" ON profiles
+  FOR SELECT USING (auth.uid() = id);
+
+CREATE POLICY "Users can update own profile" ON profiles
+  FOR UPDATE USING (auth.uid() = id);
+
+CREATE POLICY "Users can insert own profile" ON profiles
+  FOR INSERT WITH CHECK (auth.uid() = id);
+
+-- Policies for cart_items
+CREATE POLICY "Users can view own cart" ON cart_items
+  FOR SELECT USING (auth.uid() = user_id);
+
+CREATE POLICY "Users can manage own cart" ON cart_items
+  FOR ALL USING (auth.uid() = user_id);
 
 -- Policies for orders (accessible via access_token)
 CREATE POLICY "Orders are viewable by access token" ON orders
@@ -259,7 +278,7 @@ CREATE POLICY "Orders are viewable by access token" ON orders
 CREATE POLICY "Orders can be created by anyone" ON orders
   FOR INSERT WITH CHECK (true);
 
-CREATE POLICY "Orders can be updated by service role" ON orders
+CREATE POLICY "Orders can be updated" ON orders
   FOR UPDATE USING (true);
 
 -- Policies for invitations
@@ -300,6 +319,10 @@ END;
 $$ language 'plpgsql';
 
 -- Triggers for updated_at
+CREATE TRIGGER update_profiles_updated_at
+  BEFORE UPDATE ON profiles
+  FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
 CREATE TRIGGER update_orders_updated_at
   BEFORE UPDATE ON orders
   FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
@@ -311,6 +334,21 @@ CREATE TRIGGER update_invitations_updated_at
 CREATE TRIGGER update_guests_updated_at
   BEFORE UPDATE ON guests
   FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+-- Function to handle new user registration
+CREATE OR REPLACE FUNCTION handle_new_user()
+RETURNS TRIGGER AS $$
+BEGIN
+  INSERT INTO public.profiles (id, full_name)
+  VALUES (NEW.id, COALESCE(NEW.raw_user_meta_data->>'full_name', ''));
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+-- Trigger to auto-create profile when user signs up
+CREATE TRIGGER on_auth_user_created
+  AFTER INSERT ON auth.users
+  FOR EACH ROW EXECUTE FUNCTION handle_new_user();
 
 -- Function to increment view count
 CREATE OR REPLACE FUNCTION increment_view_count(invitation_slug TEXT)
