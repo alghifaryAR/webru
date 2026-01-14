@@ -15,11 +15,15 @@ export function AuthProvider({ children }) {
     setIsConfigured(configured);
 
     if (configured) {
+      // First, check for OAuth token in URL hash (implicit flow)
+      handleOAuthHashRedirect();
+      
       // Use Supabase Auth
       checkSupabaseSession();
       
       const { data: { subscription } } = supabase.auth.onAuthStateChange(
         async (event, session) => {
+          console.log('Auth state changed:', event, session?.user?.email);
           if (session?.user) {
             const userData = {
               id: session.user.id,
@@ -47,6 +51,35 @@ export function AuthProvider({ children }) {
       checkLocalSession();
     }
   }, []);
+
+  // Handle OAuth redirect with hash fragment (implicit flow)
+  const handleOAuthHashRedirect = async () => {
+    if (typeof window !== 'undefined' && window.location.hash) {
+      const hashParams = new URLSearchParams(window.location.hash.substring(1));
+      const accessToken = hashParams.get('access_token');
+      const refreshToken = hashParams.get('refresh_token');
+      
+      if (accessToken) {
+        console.log('Found access token in URL hash, setting session...');
+        try {
+          const { data, error } = await supabase.auth.setSession({
+            access_token: accessToken,
+            refresh_token: refreshToken || ''
+          });
+          
+          if (error) {
+            console.error('Error setting session from hash:', error);
+          } else if (data.session) {
+            console.log('Session set successfully from hash');
+            // Clear the hash from URL
+            window.history.replaceState(null, '', window.location.pathname + window.location.search);
+          }
+        } catch (err) {
+          console.error('Error handling OAuth hash:', err);
+        }
+      }
+    }
+  };
 
   const checkSupabaseSession = async () => {
     try {
