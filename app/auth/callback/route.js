@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import { createClient } from '@supabase/supabase-js';
+import { createServerClient } from '@supabase/ssr';
+import { cookies } from 'next/headers';
 
 export async function GET(request) {
   const url = new URL(request.url);
@@ -29,7 +30,28 @@ export async function GET(request) {
     console.log('Code received, exchanging for session...');
     
     if (supabaseUrl && supabaseAnonKey && !supabaseUrl.includes('placeholder')) {
-      const supabase = createClient(supabaseUrl, supabaseAnonKey);
+      const cookieStore = cookies();
+      
+      const supabase = createServerClient(
+        supabaseUrl,
+        supabaseAnonKey,
+        {
+          cookies: {
+            getAll() {
+              return cookieStore.getAll();
+            },
+            setAll(cookiesToSet) {
+              try {
+                cookiesToSet.forEach(({ name, value, options }) => {
+                  cookieStore.set(name, value, options);
+                });
+              } catch (e) {
+                console.error('Error setting cookies:', e);
+              }
+            },
+          },
+        }
+      );
       
       try {
         const { data, error: sessionError } = await supabase.auth.exchangeCodeForSession(code);
@@ -41,18 +63,17 @@ export async function GET(request) {
         
         if (data?.session) {
           console.log('Session created successfully for:', data.session.user?.email);
+          // Redirect to dashboard
           return NextResponse.redirect(`${origin}${next}`);
         }
       } catch (err) {
         console.error('Unexpected error:', err);
+        return NextResponse.redirect(`${origin}/login?error=unexpected&message=${encodeURIComponent(err.message || 'Unknown error')}`);
       }
     }
   }
   
-  // No code received - this might be a redirect from Supabase after successful OAuth
-  // The session might already be set via cookies, just redirect to dashboard
-  console.log('No code in callback, redirecting to dashboard (session may be in cookies)...');
-  
-  // Try to redirect to dashboard - the client-side AuthContext will handle the session
+  // No code received - just redirect to dashboard
+  console.log('No code in callback, redirecting to next location...');
   return NextResponse.redirect(`${origin}${next}`);
 }
