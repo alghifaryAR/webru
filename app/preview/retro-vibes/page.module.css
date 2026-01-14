@@ -1,0 +1,827 @@
+/* ===================================
+   RETRO VIBES WEDDING TEMPLATE
+   90s Gaming/Pixel Art Neubrutalism
+   =================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+:root {
+  --retro-bg: #1a1a2e;
+  --retro-card: #16213e;
+  --retro-accent: #e94560;
+  --retro-yellow: #f9ed69;
+  --retro-cyan: #08d9d6;
+  --retro-green: #52de97;
+  --retro-purple: #a855f7;
+  --retro-text: #ffffff;
+  --retro-muted: #aaa;
+  --pixel-border: 4px solid var(--retro-text);
+  --pixel-shadow: 6px 6px 0px var(--retro-accent);
+}
+
+.template {
+  font-family: 'VT323', monospace;
+  background: var(--retro-bg);
+  color: var(--retro-text);
+  min-height: 100vh;
+  position: relative;
+  font-size: 1.1rem;
+}
+
+.scanlines {
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15) 0px,
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* ===== COVER ===== */
+.cover {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--retro-bg);
+  position: relative;
+  padding: 2rem;
+}
+
+.coverScanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15) 0px,
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+}
+
+.coverCard {
+  background: var(--retro-card);
+  border: var(--pixel-border);
+  box-shadow: var(--pixel-shadow);
+  padding: 3rem 2.5rem;
+  text-align: center;
+  max-width: 400px;
+  position: relative;
+}
+
+.coverPixelBorder {
+  position: absolute;
+  inset: -8px;
+  border: 2px dashed var(--retro-cyan);
+  pointer-events: none;
+}
+
+.coverLabel {
+  display: block;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.6rem;
+  color: var(--retro-yellow);
+  margin-bottom: 1.5rem;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.coverTitle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.coverName {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 1.5rem;
+  color: var(--retro-text);
+}
+
+.coverHeart {
+  font-size: 2rem;
+  color: var(--retro-accent);
+  animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.coverDate {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.7rem;
+  color: var(--retro-cyan);
+  margin-bottom: 2rem;
+}
+
+.coverGuest {
+  font-size: 1.25rem;
+  color: var(--retro-muted);
+  margin-bottom: 2rem;
+  line-height: 1.8;
+}
+
+.coverGuest strong {
+  color: var(--retro-text);
+}
+
+.coverBtn {
+  display: inline-block;
+  background: var(--retro-accent);
+  color: var(--retro-text);
+  padding: 1rem 2rem;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.75rem;
+  border: 3px solid var(--retro-text);
+  box-shadow: 4px 4px 0 var(--retro-yellow);
+  cursor: pointer;
+  transition: all 0.1s;
+}
+
+.coverBtn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--retro-yellow);
+}
+
+.coverBtn:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 80vh;
+  padding: 4rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.heroBadge {
+  display: inline-block;
+  background: var(--retro-yellow);
+  color: var(--retro-bg);
+  padding: 0.5rem 1.5rem;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.heroTitle {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.heroHeart {
+  color: var(--retro-accent);
+  animation: heartbeat 1s infinite;
+}
+
+.heroDate {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.7rem;
+  color: var(--retro-cyan);
+}
+
+.heroVisual {
+  margin-top: 2.5rem;
+}
+
+.heroFrame {
+  width: 180px;
+  height: 220px;
+  background: var(--retro-purple);
+  border: var(--pixel-border);
+  box-shadow: var(--pixel-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heroEmoji {
+  font-size: 5rem;
+}
+
+/* ===== SECTION TITLE ===== */
+.sectionTitle {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.9rem;
+  text-align: center;
+  color: var(--retro-yellow);
+  margin-bottom: 2rem;
+  letter-spacing: 2px;
+}
+
+/* ===== QUOTE ===== */
+.quote {
+  padding: 4rem 2rem;
+  background: var(--retro-card);
+  border-top: 3px dashed var(--retro-cyan);
+  border-bottom: 3px dashed var(--retro-cyan);
+}
+
+.quoteBox {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 2rem;
+  border: var(--pixel-border);
+  background: var(--retro-bg);
+}
+
+.quotePixel {
+  display: block;
+  font-size: 2rem;
+  color: var(--retro-accent);
+  margin-bottom: 1rem;
+}
+
+.quote p {
+  font-size: 1.25rem;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+.quoteRef {
+  font-size: 1rem;
+  color: var(--retro-cyan);
+}
+
+/* ===== COUNTDOWN ===== */
+.countdown {
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.countdownGrid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.countdownBox {
+  background: var(--retro-card);
+  border: var(--pixel-border);
+  padding: 1.25rem 1.5rem;
+  min-width: 90px;
+}
+
+.countdownNum {
+  display: block;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 1.5rem;
+  color: var(--retro-green);
+}
+
+.countdownLabel {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--retro-muted);
+  margin-top: 0.5rem;
+}
+
+.countdownSep {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 1.5rem;
+  color: var(--retro-accent);
+  animation: blink 1s infinite;
+}
+
+/* ===== COUPLE ===== */
+.couple {
+  padding: 4rem 2rem;
+  background: var(--retro-card);
+  border-top: 3px solid var(--retro-accent);
+  border-bottom: 3px solid var(--retro-accent);
+}
+
+.coupleGrid {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.coupleCard {
+  background: var(--retro-bg);
+  border: var(--pixel-border);
+  padding: 2rem;
+  text-align: center;
+  width: 250px;
+}
+
+.coupleAvatar {
+  width: 100px;
+  height: 100px;
+  background: var(--retro-cyan);
+  border: 3px solid var(--retro-text);
+  margin: 0 auto 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+}
+
+.coupleLabel {
+  display: inline-block;
+  background: var(--retro-accent);
+  padding: 0.35rem 0.75rem;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.coupleCard h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.coupleCard p {
+  font-size: 1rem;
+  color: var(--retro-muted);
+}
+
+.coupleVs {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 1.5rem;
+  color: var(--retro-yellow);
+}
+
+/* ===== STORY ===== */
+.story {
+  padding: 4rem 2rem;
+}
+
+.storyTimeline {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.storyItem {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.storyLevel {
+  background: var(--retro-accent);
+  color: var(--retro-text);
+  padding: 0.5rem 1rem;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.6rem;
+  height: fit-content;
+  border: 2px solid var(--retro-text);
+  flex-shrink: 0;
+}
+
+.storyContent {
+  flex: 1;
+  background: var(--retro-card);
+  border: var(--pixel-border);
+  padding: 1.5rem;
+}
+
+.storyContent h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+  color: var(--retro-cyan);
+}
+
+.storyContent p {
+  font-size: 1rem;
+  color: var(--retro-muted);
+  line-height: 1.6;
+}
+
+/* ===== EVENTS ===== */
+.events {
+  padding: 4rem 2rem;
+  background: var(--retro-card);
+  border-top: 3px dashed var(--retro-yellow);
+  border-bottom: 3px dashed var(--retro-yellow);
+}
+
+.eventGrid {
+  max-width: 700px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.eventCard {
+  background: var(--retro-bg);
+  border: var(--pixel-border);
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.eventIcon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.eventCard h3 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.65rem;
+  color: var(--retro-yellow);
+  margin-bottom: 1rem;
+}
+
+.eventInfo {
+  text-align: left;
+  margin-bottom: 1rem;
+}
+
+.eventInfo p {
+  font-size: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.eventBtn {
+  display: inline-block;
+  background: var(--retro-cyan);
+  color: var(--retro-bg);
+  padding: 0.6rem 1rem;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.5rem;
+  text-decoration: none;
+  border: 2px solid var(--retro-text);
+  transition: all 0.1s;
+}
+
+.eventBtn:hover {
+  background: var(--retro-green);
+}
+
+/* ===== GALLERY ===== */
+.gallery {
+  padding: 4rem 2rem;
+}
+
+.galleryGrid {
+  max-width: 600px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.galleryItem {
+  aspect-ratio: 1;
+  background: var(--retro-purple);
+  border: var(--pixel-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  cursor: pointer;
+  transition: all 0.1s;
+}
+
+.galleryItem:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--retro-accent);
+}
+
+/* ===== RSVP ===== */
+.rsvp {
+  padding: 4rem 2rem;
+  background: var(--retro-card);
+  border-top: 3px solid var(--retro-green);
+  border-bottom: 3px solid var(--retro-green);
+}
+
+.rsvpForm {
+  max-width: 400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.rsvpInput,
+.rsvpSelect {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1rem;
+  font-family: 'VT323', monospace;
+  background: var(--retro-bg);
+  color: var(--retro-text);
+  border: var(--pixel-border);
+  outline: none;
+}
+
+.rsvpBtn {
+  background: var(--retro-green);
+  color: var(--retro-bg);
+  padding: 1rem;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.7rem;
+  border: 3px solid var(--retro-text);
+  cursor: pointer;
+  transition: all 0.1s;
+}
+
+.rsvpBtn:hover {
+  background: var(--retro-yellow);
+}
+
+/* ===== GIFT ===== */
+.gift {
+  padding: 4rem 2rem;
+}
+
+.giftGrid {
+  max-width: 500px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.giftCard {
+  background: var(--retro-card);
+  border: var(--pixel-border);
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.giftIcon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.giftCard h3 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.65rem;
+  color: var(--retro-cyan);
+  margin-bottom: 0.75rem;
+}
+
+.giftNum {
+  font-size: 1.25rem;
+  color: var(--retro-green);
+  margin-bottom: 0.25rem;
+}
+
+.giftName {
+  font-size: 0.9rem;
+  color: var(--retro-muted);
+  margin-bottom: 1rem;
+}
+
+.giftCopy {
+  display: inline-block;
+  background: var(--retro-accent);
+  color: var(--retro-text);
+  padding: 0.5rem 1rem;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.5rem;
+  border: 2px solid var(--retro-text);
+  cursor: pointer;
+}
+
+.giftCopy:hover {
+  background: var(--retro-yellow);
+  color: var(--retro-bg);
+}
+
+/* ===== WISHES ===== */
+.wishes {
+  padding: 4rem 2rem;
+  background: var(--retro-card);
+  border-top: 3px dashed var(--retro-purple);
+  border-bottom: 3px dashed var(--retro-purple);
+}
+
+.wishForm {
+  max-width: 500px;
+  margin: 0 auto 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.wishInput,
+.wishTextarea {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1rem;
+  font-family: 'VT323', monospace;
+  background: var(--retro-bg);
+  color: var(--retro-text);
+  border: var(--pixel-border);
+  outline: none;
+  resize: none;
+}
+
+.wishTextarea {
+  min-height: 100px;
+}
+
+.wishBtn {
+  background: var(--retro-cyan);
+  color: var(--retro-bg);
+  padding: 1rem;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.65rem;
+  border: 3px solid var(--retro-text);
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.wishBtn:hover {
+  background: var(--retro-green);
+}
+
+.wishList {
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.wishCard {
+  background: var(--retro-bg);
+  border: var(--pixel-border);
+  padding: 1rem;
+}
+
+.wishHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.wishEmoji {
+  font-size: 1.5rem;
+  background: var(--retro-purple);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--retro-text);
+}
+
+.wishName {
+  display: block;
+  font-size: 1rem;
+  color: var(--retro-cyan);
+}
+
+.wishTime {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--retro-muted);
+}
+
+.wishMsg {
+  font-size: 1rem;
+  color: var(--retro-text);
+  line-height: 1.5;
+}
+
+/* ===== CLOSING ===== */
+.closing {
+  padding: 4rem 2rem;
+}
+
+.closingCard {
+  max-width: 450px;
+  margin: 0 auto;
+  background: var(--retro-card);
+  border: var(--pixel-border);
+  box-shadow: var(--pixel-shadow);
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+
+.closingIcon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.closingCard h2 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.7rem;
+  color: var(--retro-yellow);
+  margin-bottom: 1rem;
+  line-height: 1.8;
+}
+
+.closingCard > p {
+  font-size: 1.1rem;
+  color: var(--retro-muted);
+  margin-bottom: 1.5rem;
+}
+
+.closingNames {
+  display: inline-block;
+  background: var(--retro-accent);
+  padding: 0.75rem 1.5rem;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.8rem;
+  border: 2px solid var(--retro-text);
+  margin-bottom: 1rem;
+}
+
+.closingQuote {
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--retro-cyan);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--retro-bg);
+  border-top: 3px solid var(--retro-accent);
+  text-align: center;
+  padding: 2rem;
+}
+
+.footer p {
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.footer p:last-child {
+  color: var(--retro-muted);
+  font-size: 0.9rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .heroTitle {
+    font-size: 1.25rem;
+  }
+  
+  .coverName {
+    font-size: 1rem;
+  }
+  
+  .coupleGrid {
+    flex-direction: column;
+  }
+  
+  .coupleVs {
+    margin: 0.5rem 0;
+  }
+  
+  .coupleCard {
+    width: 100%;
+    max-width: 250px;
+  }
+  
+  .storyItem {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .galleryGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .countdownBox {
+    min-width: 70px;
+    padding: 1rem;
+  }
+  
+  .countdownNum {
+    font-size: 1.25rem;
+  }
+}

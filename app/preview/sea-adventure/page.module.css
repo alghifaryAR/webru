@@ -1,0 +1,891 @@
+/* SEA ADVENTURE WEDDING TEMPLATE */
+/* Neubrutalism + Nautical Theme */
+
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Barlow:wght@400;600;700;900&display=swap');
+
+/* Variables */
+:root {
+  --primary: #D92027;
+  --primary-dark: #A11A1F;
+  --secondary: #FFD93D;
+  --secondary-dark: #E6B800;
+  --accent: #1E88E5;
+  --accent-dark: #1565C0;
+  --navy: #0D1B2A;
+  --brown: #8B4513;
+  --cream: #FFF8E7;
+  --white: #FFFFFF;
+  --black: #000000;
+  --border: 4px solid #000000;
+  --shadow: 6px 6px 0 #000000;
+}
+
+/* Cover Page */
+.cover {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--navy) 0%, #1a3a5c 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.coverCard {
+  background: var(--cream);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: 3rem 2rem;
+  text-align: center;
+  max-width: 400px;
+  position: relative;
+  z-index: 2;
+}
+
+.coverSticker {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+.coverLabel {
+  font-family: 'Bangers', cursive;
+  font-size: 1.2rem;
+  letter-spacing: 3px;
+  color: var(--primary);
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.coverTitle {
+  font-family: 'Bangers', cursive;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.coverName {
+  font-size: 2.5rem;
+  color: var(--navy);
+  letter-spacing: 2px;
+}
+
+.coverAnd {
+  font-size: 2rem;
+  color: var(--primary);
+}
+
+.coverDate {
+  font-family: 'Bangers', cursive;
+  font-size: 1.5rem;
+  color: var(--accent);
+  margin: 1rem 0;
+  letter-spacing: 3px;
+}
+
+.coverGuest {
+  font-size: 1rem;
+  color: var(--navy);
+  margin-bottom: 2rem;
+}
+
+.coverBtn {
+  font-family: 'Bangers', cursive;
+  font-size: 1.25rem;
+  letter-spacing: 2px;
+  padding: 1rem 2rem;
+  background: var(--primary);
+  color: var(--white);
+  border: var(--border);
+  box-shadow: 4px 4px 0 var(--black);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.coverBtn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--black);
+}
+
+.coverBtn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--black);
+}
+
+.coverShapes {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.shape1, .shape2, .shape3 {
+  position: absolute;
+  font-size: 3rem;
+  opacity: 0.3;
+  animation: float 4s ease-in-out infinite;
+}
+
+.shape1 { top: 10%; left: 10%; animation-delay: 0s; }
+.shape2 { top: 60%; right: 10%; animation-delay: 1s; }
+.shape3 { bottom: 10%; left: 30%; animation-delay: 2s; }
+
+/* Main Template */
+.template {
+  font-family: 'Barlow', sans-serif;
+  background: var(--cream);
+  color: var(--navy);
+  min-height: 100vh;
+}
+
+/* Floating Navigation */
+.floatingNav {
+  position: fixed;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  z-index: 100;
+  background: var(--white);
+  padding: 0.75rem;
+  border: 3px solid var(--black);
+  box-shadow: 4px 4px 0 var(--black);
+}
+
+.navDot {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.navDot:hover {
+  transform: scale(1.2);
+}
+
+/* Hero Section */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--navy) 0%, #1a3a5c 50%, var(--accent-dark) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 2rem;
+}
+
+.heroOverlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.heroContent {
+  text-align: center;
+  z-index: 2;
+  color: var(--white);
+}
+
+.heroSticker {
+  font-size: 5rem;
+  margin-bottom: 1rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+.heroLabel {
+  font-family: 'Bangers', cursive;
+  font-size: 1.5rem;
+  letter-spacing: 5px;
+  color: var(--secondary);
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.heroTitle {
+  font-family: 'Bangers', cursive;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.heroName {
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  letter-spacing: 3px;
+  text-shadow: 4px 4px 0 var(--black);
+}
+
+.heroAnd {
+  font-size: clamp(2rem, 6vw, 4rem);
+  color: var(--secondary);
+}
+
+.heroTagline {
+  font-family: 'Bangers', cursive;
+  font-size: 1.25rem;
+  margin-top: 2rem;
+  letter-spacing: 2px;
+}
+
+.scrollIndicator {
+  margin-top: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.scrollArrow {
+  font-size: 2rem;
+  animation: bounce 1.5s ease-in-out infinite;
+}
+
+.heroDecor {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.decorItem {
+  position: absolute;
+  font-size: 3rem;
+  opacity: 0.2;
+  animation: float 5s ease-in-out infinite;
+}
+
+.decorItem:nth-child(1) { top: 10%; left: 5%; }
+.decorItem:nth-child(2) { top: 70%; right: 5%; animation-delay: 1s; }
+.decorItem:nth-child(3) { bottom: 10%; left: 20%; animation-delay: 2s; }
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Section Header */
+.sectionHeader {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.sectionIcon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.sectionTitle {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: 3px;
+  margin-bottom: 0.5rem;
+}
+
+.sectionSubtitle {
+  font-size: 1.1rem;
+  opacity: 0.8;
+}
+
+/* Couple Section */
+.couple {
+  padding: 5rem 0;
+  background: var(--cream);
+}
+
+.coupleGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.coupleCard {
+  background: var(--white);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.coupleCard:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--black);
+}
+
+.coupleAvatar {
+  font-size: 5rem;
+  margin-bottom: 1rem;
+}
+
+.coupleRole {
+  font-family: 'Bangers', cursive;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  color: var(--primary);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.coupleName {
+  font-family: 'Bangers', cursive;
+  font-size: 1.75rem;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+}
+
+.coupleParents {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin-bottom: 1rem;
+}
+
+.pirateTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--secondary);
+  border: 3px solid var(--black);
+  padding: 0.5rem 1rem;
+  font-family: 'Bangers', cursive;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+}
+
+.bountyCard {
+  background: var(--navy);
+  color: var(--white);
+  border: 3px solid var(--black);
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+.bountyCard span {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  display: block;
+}
+
+.bountyCard strong {
+  font-family: 'Bangers', cursive;
+  font-size: 1.25rem;
+  letter-spacing: 1px;
+  color: var(--secondary);
+}
+
+/* Countdown Section */
+.countdown {
+  padding: 4rem 0;
+  background: var(--primary);
+  color: var(--white);
+  text-align: center;
+}
+
+.countdownTitle {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  letter-spacing: 3px;
+  margin-bottom: 2rem;
+}
+
+.countdownGrid {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.countdownItem {
+  background: var(--white);
+  color: var(--navy);
+  border: var(--border);
+  box-shadow: 4px 4px 0 var(--black);
+  padding: 1.5rem 2rem;
+  min-width: 100px;
+}
+
+.countdownNumber {
+  font-family: 'Bangers', cursive;
+  font-size: 2.5rem;
+  display: block;
+}
+
+.countdownLabel {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Event Section */
+.event {
+  padding: 5rem 0;
+  background: var(--secondary);
+}
+
+.eventGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.eventCard {
+  background: var(--white);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+  text-align: center;
+}
+
+.eventIcon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.eventCard h3 {
+  font-family: 'Bangers', cursive;
+  font-size: 1.75rem;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+}
+
+.eventDate {
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.25rem;
+}
+
+.eventTime {
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.eventVenue {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.eventAddress {
+  opacity: 0.8;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.mapBtn {
+  font-family: 'Bangers', cursive;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  padding: 0.75rem 1.5rem;
+  background: var(--accent);
+  color: var(--white);
+  border: 3px solid var(--black);
+  box-shadow: 3px 3px 0 var(--black);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mapBtn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--black);
+}
+
+/* Gallery Section */
+.gallery {
+  padding: 5rem 0;
+  background: var(--navy);
+  color: var(--white);
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.galleryItem {
+  position: relative;
+  border: var(--border);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  aspect-ratio: 4/3;
+}
+
+.galleryItem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.galleryItem:hover img {
+  transform: scale(1.1);
+}
+
+.galleryOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.galleryItem:hover .galleryOverlay {
+  opacity: 1;
+}
+
+.galleryOverlay span {
+  font-size: 2rem;
+}
+
+/* RSVP Section */
+.rsvp {
+  padding: 5rem 0;
+  background: var(--cream);
+}
+
+.rsvpCard {
+  max-width: 600px;
+  margin: 0 auto;
+  background: var(--white);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+}
+
+.rsvpBadge {
+  font-family: 'Bangers', cursive;
+  font-size: 1.25rem;
+  letter-spacing: 2px;
+  text-align: center;
+  background: var(--secondary);
+  border: 3px solid var(--black);
+  padding: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.rsvpForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.formGroup label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.formGroup input,
+.formGroup select,
+.formGroup textarea {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1rem;
+  border: 3px solid var(--black);
+  box-shadow: 4px 4px 0 var(--black);
+  background: var(--white);
+  font-family: inherit;
+}
+
+.formGroup input:focus,
+.formGroup select:focus,
+.formGroup textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.radioGroup {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.radioOption {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border: 3px solid var(--black);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.radioOption:has(input:checked) {
+  background: var(--secondary);
+}
+
+.radioOption input {
+  width: auto;
+  box-shadow: none;
+}
+
+.submitBtn {
+  font-family: 'Bangers', cursive;
+  font-size: 1.25rem;
+  letter-spacing: 2px;
+  padding: 1rem 2rem;
+  background: var(--primary);
+  color: var(--white);
+  border: var(--border);
+  box-shadow: 4px 4px 0 var(--black);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.submitBtn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--black);
+}
+
+.successMessage {
+  text-align: center;
+  padding: 2rem;
+  background: #d4edda;
+  border: 3px solid var(--black);
+  margin-top: 1rem;
+}
+
+.successMessage span {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+/* Wishes Section */
+.wishes {
+  padding: 4rem 0;
+  background: var(--accent);
+  color: var(--white);
+}
+
+.wishesTitle {
+  font-family: 'Bangers', cursive;
+  font-size: 1.75rem;
+  letter-spacing: 2px;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.wishesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.wishCard {
+  background: var(--white);
+  color: var(--navy);
+  border: var(--border);
+  box-shadow: 4px 4px 0 var(--black);
+  padding: 1.5rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.wishAvatar {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.wishContent strong {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.wishContent p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.wishTime {
+  font-size: 0.8rem;
+  opacity: 0.6;
+  display: block;
+  margin-top: 0.5rem;
+}
+
+/* Gift Section */
+.gift {
+  padding: 5rem 0;
+  background: var(--cream);
+}
+
+.giftGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.giftCard {
+  background: var(--white);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+  text-align: center;
+}
+
+.giftIcon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.giftCard h4 {
+  font-family: 'Bangers', cursive;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.accountNumber {
+  font-family: 'Bangers', cursive;
+  font-size: 1.5rem;
+  letter-spacing: 3px;
+  margin-bottom: 0.25rem;
+}
+
+.accountName {
+  opacity: 0.8;
+  margin-bottom: 1rem;
+}
+
+.copyBtn {
+  font-family: 'Bangers', cursive;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  padding: 0.75rem 1.5rem;
+  background: var(--secondary);
+  border: 3px solid var(--black);
+  box-shadow: 3px 3px 0 var(--black);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.copyBtn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--black);
+}
+
+.addressCard {
+  background: var(--white);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.addressCard h4 {
+  font-family: 'Bangers', cursive;
+  font-size: 1.25rem;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+}
+
+/* Footer */
+.footer {
+  padding: 4rem 0 2rem;
+  background: var(--navy);
+  color: var(--white);
+  text-align: center;
+  position: relative;
+}
+
+.footerContent {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.footerLogo {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.footer h2 {
+  font-family: 'Bangers', cursive;
+  font-size: 2rem;
+  letter-spacing: 3px;
+  margin-bottom: 0.5rem;
+}
+
+.footerQuote {
+  font-style: italic;
+  opacity: 0.8;
+  margin: 1.5rem 0;
+}
+
+.footerDivider {
+  font-size: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.footerCopyright {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.footerTheme {
+  font-size: 0.8rem;
+  opacity: 0.6;
+  margin-top: 0.5rem;
+}
+
+.footerShip {
+  font-size: 3rem;
+  margin-top: 2rem;
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .floatingNav {
+    right: 0.5rem;
+    padding: 0.5rem;
+  }
+  
+  .navDot {
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+  }
+  
+  .coverCard {
+    padding: 2rem 1.5rem;
+  }
+  
+  .coverName {
+    font-size: 2rem;
+  }
+}

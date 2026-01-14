@@ -1,0 +1,839 @@
+/* Elegant Gold Template */
+.template {
+  font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+  background: linear-gradient(180deg, #1a1a1a 0%, #0d0d0d 100%);
+  color: #D4AF37;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Sparkles */
+.sparkles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.sparkle {
+  position: absolute;
+  color: #D4AF37;
+  font-size: 0.8rem;
+  animation: twinkle 2s ease-in-out infinite;
+  opacity: 0;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+/* Opening */
+.opening {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  background: radial-gradient(ellipse at center, #1a1a1a 0%, #0d0d0d 100%);
+}
+
+.openingFrame {
+  text-align: center;
+  max-width: 600px;
+  padding: 50px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.openingOrnament {
+  font-size: 2rem;
+  color: #D4AF37;
+  margin: 20px 0;
+}
+
+.bismillah {
+  font-family: 'Amiri', serif;
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 30px;
+}
+
+.openingText {
+  font-size: 1.1rem;
+  line-height: 2;
+  color: #c9b896;
+}
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  background: 
+    linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+    radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+}
+
+.heroFrame {
+  position: relative;
+  text-align: center;
+  padding: 80px 60px;
+  border: 2px solid #D4AF37;
+  background: rgba(0, 0, 0, 0.6);
+  max-width: 500px;
+}
+
+.cornerTL, .cornerTR, .cornerBL, .cornerBR {
+  position: absolute;
+  font-size: 1.5rem;
+  color: #D4AF37;
+}
+
+.cornerTL { top: -12px; left: -12px; }
+.cornerTR { top: -12px; right: -12px; }
+.cornerBL { bottom: -12px; left: -12px; }
+.cornerBR { bottom: -12px; right: -12px; }
+
+.saveTheDate {
+  display: block;
+  font-size: 0.9rem;
+  letter-spacing: 0.5em;
+  margin-bottom: 30px;
+  color: #c9b896;
+}
+
+.coupleName {
+  margin-bottom: 40px;
+}
+
+.bride, .groom {
+  display: block;
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.ampersandWrapper {
+  margin: 10px 0;
+}
+
+.ampersand {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3rem;
+  color: #c9b896;
+}
+
+.weddingDate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.dateDay {
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.dateDetails {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  font-size: 1.2rem;
+  color: #c9b896;
+  letter-spacing: 0.1em;
+}
+
+.musicBtn {
+  padding: 10px 25px;
+  background: transparent;
+  border: 1px solid #D4AF37;
+  color: #D4AF37;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.musicBtn:hover {
+  background: #D4AF37;
+  color: #0d0d0d;
+}
+
+/* Section Header */
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 50px;
+}
+
+.sectionHeader h2 {
+  font-size: 1.8rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ornamentLine {
+  height: 1px;
+  width: 80px;
+  background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+}
+
+/* Couple Section */
+.couple {
+  padding: 100px 20px;
+  background: #0d0d0d;
+}
+
+.coupleCards {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.coupleCard {
+  text-align: center;
+  max-width: 300px;
+}
+
+.frameOrnate {
+  position: relative;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.frameOrnate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid #D4AF37;
+  transform: rotate(45deg);
+  max-width: 200px;
+  max-height: 200px;
+  margin: auto;
+}
+
+.photoCircle {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 3px solid #D4AF37;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+}
+
+.coupleCard h3 {
+  font-size: 1.3rem;
+  font-weight: 400;
+  margin-bottom: 15px;
+  letter-spacing: 0.05em;
+}
+
+.childOf {
+  font-size: 0.95rem;
+  color: #c9b896;
+  line-height: 1.8;
+}
+
+.childOf strong {
+  color: #D4AF37;
+}
+
+.socialBtn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 8px 20px;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  color: #c9b896;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+}
+
+.socialBtn:hover {
+  border-color: #D4AF37;
+  color: #D4AF37;
+}
+
+.coupleAnd {
+  padding: 20px;
+}
+
+.goldAmpersand {
+  font-family: 'Great Vibes', cursive;
+  font-size: 5rem;
+  color: #D4AF37;
+}
+
+/* Countdown */
+.countdown {
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+  text-align: center;
+  color: #0d0d0d;
+}
+
+.countdown h2 {
+  font-size: 1.8rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.countdown > p {
+  font-size: 1rem;
+  margin-bottom: 40px;
+  opacity: 0.8;
+}
+
+.countdownBoxes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.countdownBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 25px;
+  background: #0d0d0d;
+  color: #D4AF37;
+  min-width: 90px;
+}
+
+.countNum {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.countLabel {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-top: 5px;
+}
+
+.countSeparator {
+  font-size: 2rem;
+  color: #0d0d0d;
+  font-weight: 700;
+}
+
+/* Events */
+.events {
+  padding: 100px 20px;
+  background: #0d0d0d;
+}
+
+.eventCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.eventCard {
+  text-align: center;
+  padding: 40px 30px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: rgba(212, 175, 55, 0.05);
+}
+
+.eventIcon {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.eventCard h3 {
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+}
+
+.eventInfo {
+  margin-bottom: 25px;
+}
+
+.eventInfo p {
+  font-size: 0.95rem;
+  color: #c9b896;
+  margin: 10px 0;
+}
+
+.eventAddress {
+  font-size: 0.85rem !important;
+  opacity: 0.8;
+}
+
+.locationBtn {
+  display: inline-block;
+  padding: 12px 30px;
+  border: 1px solid #D4AF37;
+  color: #D4AF37;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  transition: all 0.3s ease;
+}
+
+.locationBtn:hover {
+  background: #D4AF37;
+  color: #0d0d0d;
+}
+
+/* Gallery */
+.gallery {
+  padding: 100px 20px;
+  background: #1a1a1a;
+}
+
+.galleryMasonry {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.galleryImage {
+  aspect-ratio: 1;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.galleryImage.tall {
+  grid-row: span 2;
+  aspect-ratio: auto;
+}
+
+.galleryImage:hover {
+  border-color: #D4AF37;
+  transform: scale(1.02);
+}
+
+.galleryPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+  color: #D4AF37;
+  font-size: 0.85rem;
+}
+
+.galleryPlaceholder span:first-child {
+  font-size: 2rem;
+}
+
+/* Love Story */
+.loveStory {
+  padding: 100px 20px;
+  background: #0d0d0d;
+}
+
+.storyTimeline {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.storyItem {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 40px;
+  align-items: flex-start;
+}
+
+.storyYear {
+  flex-shrink: 0;
+  width: 80px;
+  padding: 15px;
+  background: #D4AF37;
+  color: #0d0d0d;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.storyContent {
+  flex: 1;
+  padding: 20px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: rgba(212, 175, 55, 0.05);
+}
+
+.storyContent h3 {
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.storyContent p {
+  font-size: 0.95rem;
+  color: #c9b896;
+  line-height: 1.8;
+}
+
+/* RSVP */
+.rsvp {
+  padding: 100px 20px;
+  background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+  text-align: center;
+}
+
+.rsvpFrame {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 50px;
+  background: #0d0d0d;
+  border: 2px solid #D4AF37;
+}
+
+.rsvpFrame h2 {
+  font-size: 2rem;
+  letter-spacing: 0.3em;
+  margin-bottom: 10px;
+}
+
+.rsvpFrame > p {
+  color: #c9b896;
+  margin-bottom: 30px;
+}
+
+.rsvpOpenBtn {
+  padding: 15px 40px;
+  background: #D4AF37;
+  color: #0d0d0d;
+  border: none;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.rsvpOpenBtn:hover {
+  background: #B8860B;
+}
+
+.rsvpForm {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.rsvpInput, .rsvpSelect {
+  padding: 15px;
+  background: transparent;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  color: #D4AF37;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.rsvpInput::placeholder {
+  color: rgba(212, 175, 55, 0.6);
+}
+
+.rsvpSelect option {
+  background: #0d0d0d;
+}
+
+.rsvpSubmitBtn {
+  padding: 15px;
+  background: #D4AF37;
+  color: #0d0d0d;
+  border: none;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.rsvpSubmitBtn:hover {
+  background: #B8860B;
+}
+
+/* Gift */
+.gift {
+  padding: 100px 20px;
+  background: #0d0d0d;
+  text-align: center;
+}
+
+.giftText {
+  max-width: 600px;
+  margin: 0 auto 40px;
+  color: #c9b896;
+  line-height: 1.8;
+}
+
+.giftCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 600px;
+  margin: 0 auto 40px;
+}
+
+.giftCard {
+  padding: 30px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: rgba(212, 175, 55, 0.05);
+}
+
+.bankIcon {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.giftCard h3 {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+}
+
+.accountNumber {
+  font-family: monospace;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.accountName {
+  font-size: 0.9rem;
+  color: #c9b896;
+  margin-bottom: 15px;
+}
+
+.copyBtn {
+  padding: 10px 25px;
+  background: transparent;
+  border: 1px solid #D4AF37;
+  color: #D4AF37;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.copyBtn:hover {
+  background: #D4AF37;
+  color: #0d0d0d;
+}
+
+.giftShipping {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 30px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.giftShipping h4 {
+  margin-bottom: 15px;
+}
+
+.giftShipping p {
+  font-size: 0.95rem;
+  color: #c9b896;
+  line-height: 1.8;
+}
+
+/* Wishes */
+.wishes {
+  padding: 100px 20px;
+  background: #1a1a1a;
+}
+
+.wishForm {
+  max-width: 500px;
+  margin: 0 auto 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.wishInput, .wishTextarea {
+  padding: 15px;
+  background: transparent;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  color: #D4AF37;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.wishInput::placeholder, .wishTextarea::placeholder {
+  color: rgba(212, 175, 55, 0.6);
+}
+
+.wishTextarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.wishBtn {
+  padding: 15px;
+  background: #D4AF37;
+  color: #0d0d0d;
+  border: none;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.wishBtn:hover {
+  background: #B8860B;
+}
+
+.wishList {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.wishCard {
+  padding: 20px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.wishHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.wishAvatar {
+  font-size: 1.5rem;
+}
+
+.wishName {
+  flex: 1;
+  font-weight: 600;
+}
+
+.wishTime {
+  font-size: 0.8rem;
+  color: #c9b896;
+}
+
+.wishText {
+  color: #c9b896;
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+/* Closing */
+.closing {
+  padding: 100px 20px;
+  background: radial-gradient(ellipse at center, #1a1a1a 0%, #0d0d0d 100%);
+  text-align: center;
+}
+
+.closingFrame {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 50px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.closingOrnament {
+  font-size: 2rem;
+  margin: 20px 0;
+}
+
+.closing h2 {
+  font-size: 2.5rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  margin-bottom: 20px;
+}
+
+.closing p {
+  color: #c9b896;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.closingCouple {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3.5rem;
+  margin-bottom: 20px;
+}
+
+.closingQuote {
+  font-style: italic;
+  color: #c9b896;
+  font-size: 1rem;
+}
+
+/* Footer */
+.footer {
+  padding: 30px 20px;
+  background: #0d0d0d;
+  text-align: center;
+  border-top: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.footer p {
+  color: #c9b896;
+  font-size: 0.9rem;
+  margin: 5px 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .coupleCards {
+    flex-direction: column;
+  }
+
+  .galleryMasonry {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .storyItem {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .storyYear {
+    width: 100%;
+  }
+}

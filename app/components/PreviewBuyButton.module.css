@@ -1,0 +1,151 @@
+.floatingPanel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-top: 4px solid #000;
+  padding: 1rem 1.5rem 1.5rem;
+  z-index: 1000;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.5s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.panelContent {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.panelInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 150px;
+}
+
+.badge {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #fff;
+  padding: 0.25rem 0.625rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.templateName {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #000;
+}
+
+.panelPrice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.125rem;
+}
+
+.originalPrice {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+.currentPrice {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #7c3aed;
+}
+
+.buyBtn {
+  background: linear-gradient(135deg, #7c3aed, #6366f1);
+  color: #fff;
+  border: 3px solid #000;
+  padding: 0.875rem 2rem;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 4px 4px 0 #000;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.buyBtn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #000;
+}
+
+.backLink {
+  display: block;
+  text-align: center;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: #64748b;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  color: #7c3aed;
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .floatingPanel {
+    padding: 0.875rem 1rem 1.25rem;
+  }
+
+  .panelContent {
+    gap: 0.75rem;
+  }
+
+  .panelInfo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    min-width: auto;
+    flex: auto;
+  }
+
+  .panelPrice {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .currentPrice {
+    font-size: 1.1rem;
+  }
+
+  .buyBtn {
+    flex: 1;
+    text-align: center;
+    padding: 0.75rem 1rem;
+  }
+}

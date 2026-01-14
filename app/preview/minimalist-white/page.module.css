@@ -1,0 +1,702 @@
+/* Minimalist White Template */
+.template {
+  font-family: 'Inter', 'SF Pro Display', -apple-system, sans-serif;
+  background: #FFFFFF;
+  color: #1a1a1a;
+  min-height: 100vh;
+}
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  position: relative;
+  background: #FAFAFA;
+}
+
+.heroContent {
+  text-align: center;
+}
+
+.invitation {
+  font-size: 0.9rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #888;
+  margin-bottom: 50px;
+}
+
+.names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 50px;
+}
+
+.name {
+  font-size: clamp(3rem, 10vw, 6rem);
+  font-weight: 200;
+  letter-spacing: 0.15em;
+}
+
+.and {
+  font-size: 2rem;
+  font-weight: 200;
+  color: #ccc;
+}
+
+.dateBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 50px;
+}
+
+.dateBox span {
+  font-size: 2rem;
+  font-weight: 200;
+  letter-spacing: 0.1em;
+}
+
+.dateDivider {
+  width: 1px;
+  height: 30px;
+  background: #ddd;
+}
+
+.audioBtn {
+  padding: 12px 30px;
+  background: transparent;
+  border: 1px solid #1a1a1a;
+  color: #1a1a1a;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.audioBtn:hover {
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.scrollIndicator {
+  position: absolute;
+  bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.scrollIndicator span {
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #aaa;
+}
+
+.scrollLine {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, #aaa, transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* Container */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 100px 20px;
+}
+
+/* Section Titles */
+.container h2 {
+  font-size: 1.5rem;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+/* Couple */
+.couple {
+  background: #fff;
+}
+
+.coupleGrid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+}
+
+.person {
+  text-align: center;
+}
+
+.photoFrame {
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 25px;
+  border: 1px solid #eee;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f9f9f9;
+  font-size: 5rem;
+}
+
+.person h3 {
+  font-size: 1.1rem;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.person p {
+  font-size: 0.9rem;
+  color: #888;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heart {
+  font-size: 2rem;
+  color: #ddd;
+}
+
+/* Quote */
+.quote {
+  background: #FAFAFA;
+}
+
+.quote blockquote {
+  font-size: 1.5rem;
+  font-weight: 200;
+  font-style: italic;
+  text-align: center;
+  color: #666;
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+/* Countdown */
+.countdown {
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.countdown h2 {
+  color: #fff;
+}
+
+.timer {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+.timerItem {
+  text-align: center;
+}
+
+.timerNumber {
+  display: block;
+  font-size: 4rem;
+  font-weight: 200;
+  line-height: 1;
+}
+
+.timerLabel {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #888;
+}
+
+/* Events */
+.events {
+  background: #fff;
+}
+
+.eventGrid {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 60px;
+}
+
+.event {
+  text-align: center;
+  max-width: 280px;
+}
+
+.eventIcon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.event h3 {
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  margin-bottom: 15px;
+}
+
+.eventTime {
+  font-size: 1.5rem;
+  font-weight: 200;
+  margin-bottom: 10px;
+}
+
+.eventVenue {
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.eventAddress {
+  font-size: 0.9rem;
+  color: #888;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.mapLink {
+  font-size: 0.85rem;
+  color: #1a1a1a;
+  border-bottom: 1px solid #1a1a1a;
+  padding-bottom: 2px;
+  transition: all 0.3s ease;
+}
+
+.mapLink:hover {
+  color: #666;
+  border-color: #666;
+}
+
+.eventDivider {
+  width: 1px;
+  height: 200px;
+  background: #eee;
+  align-self: center;
+}
+
+/* Gallery */
+.gallery {
+  background: #FAFAFA;
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.galleryItem {
+  aspect-ratio: 1;
+  overflow: hidden;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.galleryItem:hover {
+  opacity: 0.8;
+}
+
+.galleryPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eee;
+  font-size: 2rem;
+}
+
+/* Story */
+.story {
+  background: #fff;
+}
+
+.storyGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+}
+
+.storyItem {
+  padding: 30px;
+  border: 1px solid #eee;
+}
+
+.storyDate {
+  display: inline-block;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  padding: 5px 15px;
+  background: #1a1a1a;
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.storyItem h3 {
+  font-size: 1.1rem;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.storyItem p {
+  font-size: 0.95rem;
+  color: #666;
+  line-height: 1.7;
+}
+
+/* RSVP */
+.rsvp {
+  background: #FAFAFA;
+}
+
+.rsvpDesc {
+  text-align: center;
+  color: #888;
+  margin-top: -30px;
+  margin-bottom: 40px;
+}
+
+.rsvpForm {
+  max-width: 400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.input {
+  padding: 15px;
+  border: 1px solid #ddd;
+  font-size: 1rem;
+  font-family: inherit;
+  background: #fff;
+  transition: border-color 0.3s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #1a1a1a;
+}
+
+.attendanceOptions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.attendanceBtn {
+  padding: 15px;
+  border: 1px solid #ddd;
+  background: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.attendanceBtn:hover {
+  border-color: #1a1a1a;
+}
+
+.attendanceBtn.active {
+  background: #1a1a1a;
+  color: #fff;
+  border-color: #1a1a1a;
+}
+
+.submitBtn {
+  padding: 15px;
+  background: #1a1a1a;
+  color: #fff;
+  border: none;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.submitBtn:hover {
+  background: #333;
+}
+
+/* Gift */
+.gift {
+  background: #fff;
+}
+
+.giftDesc {
+  text-align: center;
+  color: #888;
+  margin-top: -30px;
+  margin-bottom: 40px;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.giftGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 500px;
+  margin: 0 auto 40px;
+}
+
+.giftCard {
+  padding: 30px;
+  border: 1px solid #eee;
+  text-align: center;
+}
+
+.giftIcon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.giftCard h3 {
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.accountNum {
+  font-family: 'SF Mono', monospace;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.accountName {
+  font-size: 0.85rem;
+  color: #888;
+  margin-bottom: 15px;
+}
+
+.copyBtn {
+  padding: 8px 20px;
+  border: 1px solid #1a1a1a;
+  background: transparent;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.copyBtn:hover {
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.address {
+  text-align: center;
+  padding: 30px;
+  border: 1px solid #eee;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.address h3 {
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+.address p {
+  font-size: 0.95rem;
+  color: #666;
+  line-height: 1.8;
+}
+
+/* Wishes */
+.wishes {
+  background: #FAFAFA;
+}
+
+.wishForm {
+  max-width: 400px;
+  margin: 0 auto 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.textarea {
+  padding: 15px;
+  border: 1px solid #ddd;
+  font-size: 1rem;
+  font-family: inherit;
+  min-height: 100px;
+  resize: vertical;
+  background: #fff;
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: #1a1a1a;
+}
+
+.sendBtn {
+  padding: 15px;
+  background: #1a1a1a;
+  color: #fff;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.sendBtn:hover {
+  background: #333;
+}
+
+.wishList {
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.wishItem {
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #eee;
+}
+
+.wishMeta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.wishName {
+  font-weight: 500;
+}
+
+.wishTime {
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+.wishMessage {
+  color: #666;
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+/* Closing */
+.closing {
+  background: #1a1a1a;
+  color: #fff;
+  text-align: center;
+}
+
+.thanks {
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #888;
+  margin-bottom: 30px;
+}
+
+.closingNames {
+  font-size: 3rem;
+  font-weight: 200;
+  letter-spacing: 0.1em;
+  margin-bottom: 20px;
+}
+
+.closingDate {
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  color: #888;
+}
+
+/* Footer */
+.footer {
+  padding: 30px 20px;
+  background: #fff;
+  text-align: center;
+  border-top: 1px solid #eee;
+}
+
+.footer p {
+  font-size: 0.85rem;
+  color: #aaa;
+  margin: 5px 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .coupleGrid {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .divider {
+    transform: rotate(0deg);
+  }
+
+  .timer {
+    gap: 20px;
+  }
+
+  .timerNumber {
+    font-size: 2.5rem;
+  }
+
+  .eventGrid {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .eventDivider {
+    width: 100px;
+    height: 1px;
+    margin: 0 auto;
+  }
+
+  .galleryGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .storyGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .giftGrid {
+    grid-template-columns: 1fr;
+  }
+}
