@@ -24,19 +24,31 @@ export async function GET(request) {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   
+  console.log('Supabase URL available:', !!supabaseUrl);
+  console.log('Supabase Key available:', !!supabaseAnonKey);
+  
   // If we have a code, exchange it for session
   if (code) {
-    console.log('Code received, exchanging for session...');
+    console.log('Code received:', code.substring(0, 20) + '...');
     
     if (supabaseUrl && supabaseAnonKey && !supabaseUrl.includes('placeholder')) {
-      // Use simple client - the browser will handle session via onAuthStateChange
-      const supabase = createClient(supabaseUrl, supabaseAnonKey);
+      const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+        auth: {
+          autoRefreshToken: false,
+          persistSession: false,
+          detectSessionInUrl: false
+        }
+      });
       
       try {
+        console.log('Attempting to exchange code for session...');
         const { data, error: sessionError } = await supabase.auth.exchangeCodeForSession(code);
         
         if (sessionError) {
-          console.error('Session exchange error:', sessionError.message);
+          console.error('Session exchange error:', sessionError);
+          console.error('Error name:', sessionError.name);
+          console.error('Error message:', sessionError.message);
+          console.error('Error status:', sessionError.status);
           return NextResponse.redirect(`${origin}/login?error=session_error&message=${encodeURIComponent(sessionError.message)}`);
         }
         
@@ -46,31 +58,40 @@ export async function GET(request) {
           // Create response with redirect
           const response = NextResponse.redirect(`${origin}${next}`);
           
-          // Set cookies manually for both access and refresh tokens
+          // Set the Supabase auth cookies using their standard format
+          const projectRef = supabaseUrl.match(/https:\/\/([^.]+)/)?.[1] || 'supabase';
+          const cookieName = `sb-${projectRef}-auth-token`;
           const maxAge = 60 * 60 * 24 * 365; // 1 year
           
-          response.cookies.set('sb-access-token', data.session.access_token, {
+          // Store the full session as a cookie
+          const sessionData = JSON.stringify({
+            access_token: data.session.access_token,
+            refresh_token: data.session.refresh_token,
+            expires_at: data.session.expires_at,
+            expires_in: data.session.expires_in,
+            token_type: data.session.token_type,
+            user: data.session.user
+          });
+          
+          response.cookies.set(cookieName, sessionData, {
             path: '/',
             secure: true,
             sameSite: 'lax',
+            httpOnly: false, // Client needs to read this
             maxAge
           });
           
-          if (data.session.refresh_token) {
-            response.cookies.set('sb-refresh-token', data.session.refresh_token, {
-              path: '/',
-              secure: true,
-              sameSite: 'lax',
-              maxAge
-            });
-          }
-          
+          console.log('Cookie set:', cookieName);
           return response;
         }
       } catch (err) {
         console.error('Unexpected error:', err);
+        console.error('Error stack:', err.stack);
         return NextResponse.redirect(`${origin}/login?error=unexpected&message=${encodeURIComponent(err.message || 'Unknown error')}`);
       }
+    } else {
+      console.error('Supabase not configured properly');
+      return NextResponse.redirect(`${origin}/login?error=config&message=Supabase%20not%20configured`);
     }
   }
   
