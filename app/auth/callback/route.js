@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
-import { createServerClient } from '@supabase/ssr';
-import { cookies } from 'next/headers';
+import { createClient } from '@supabase/supabase-js';
 
 export async function GET(request) {
   const url = new URL(request.url);
@@ -30,28 +29,8 @@ export async function GET(request) {
     console.log('Code received, exchanging for session...');
     
     if (supabaseUrl && supabaseAnonKey && !supabaseUrl.includes('placeholder')) {
-      const cookieStore = cookies();
-      
-      const supabase = createServerClient(
-        supabaseUrl,
-        supabaseAnonKey,
-        {
-          cookies: {
-            getAll() {
-              return cookieStore.getAll();
-            },
-            setAll(cookiesToSet) {
-              try {
-                cookiesToSet.forEach(({ name, value, options }) => {
-                  cookieStore.set(name, value, options);
-                });
-              } catch (e) {
-                console.error('Error setting cookies:', e);
-              }
-            },
-          },
-        }
-      );
+      // Use simple client - the browser will handle session via onAuthStateChange
+      const supabase = createClient(supabaseUrl, supabaseAnonKey);
       
       try {
         const { data, error: sessionError } = await supabase.auth.exchangeCodeForSession(code);
@@ -63,8 +42,30 @@ export async function GET(request) {
         
         if (data?.session) {
           console.log('Session created successfully for:', data.session.user?.email);
-          // Redirect to dashboard
-          return NextResponse.redirect(`${origin}${next}`);
+          
+          // Create response with redirect
+          const response = NextResponse.redirect(`${origin}${next}`);
+          
+          // Set cookies manually for both access and refresh tokens
+          const maxAge = 60 * 60 * 24 * 365; // 1 year
+          
+          response.cookies.set('sb-access-token', data.session.access_token, {
+            path: '/',
+            secure: true,
+            sameSite: 'lax',
+            maxAge
+          });
+          
+          if (data.session.refresh_token) {
+            response.cookies.set('sb-refresh-token', data.session.refresh_token, {
+              path: '/',
+              secure: true,
+              sameSite: 'lax',
+              maxAge
+            });
+          }
+          
+          return response;
         }
       } catch (err) {
         console.error('Unexpected error:', err);
@@ -73,7 +74,7 @@ export async function GET(request) {
     }
   }
   
-  // No code received - just redirect to dashboard
+  // No code received - just redirect to next location
   console.log('No code in callback, redirecting to next location...');
   return NextResponse.redirect(`${origin}${next}`);
 }

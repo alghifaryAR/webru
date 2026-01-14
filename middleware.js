@@ -1,50 +1,41 @@
-import { createServerClient } from '@supabase/ssr';
 import { NextResponse } from 'next/server';
+import { createClient } from '@supabase/supabase-js';
 
 export async function middleware(request) {
-  let supabaseResponse = NextResponse.next({
-    request,
-  });
-
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   // Skip if Supabase is not configured
   if (!supabaseUrl || !supabaseAnonKey || supabaseUrl.includes('placeholder')) {
-    return supabaseResponse;
+    return NextResponse.next();
   }
 
-  const supabase = createServerClient(
-    supabaseUrl,
-    supabaseAnonKey,
-    {
-      cookies: {
-        getAll() {
-          return request.cookies.getAll();
-        },
-        setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value, options }) =>
-            request.cookies.set(name, value)
-          );
-          supabaseResponse = NextResponse.next({
-            request,
-          });
-          cookiesToSet.forEach(({ name, value, options }) =>
-            supabaseResponse.cookies.set(name, value, options)
-          );
-        },
-      },
-    }
-  );
-
-  // Refreshing the auth token
-  const { data: { user } } = await supabase.auth.getUser();
-
+  // Get token from cookies
+  const accessToken = request.cookies.get('sb-access-token')?.value;
+  
   // Protected routes check
   const protectedPaths = ['/dashboard', '/editor', '/my-invitations'];
   const isProtectedRoute = protectedPaths.some(path => 
     request.nextUrl.pathname.startsWith(path)
   );
+
+  // Check if user is authenticated
+  let user = null;
+  if (accessToken) {
+    try {
+      const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+        global: {
+          headers: {
+            Authorization: `Bearer ${accessToken}`
+          }
+        }
+      });
+      const { data: { user: userData } } = await supabase.auth.getUser();
+      user = userData;
+    } catch (e) {
+      console.error('Middleware auth check failed:', e);
+    }
+  }
 
   if (isProtectedRoute && !user) {
     // Redirect to login if trying to access protected route without auth
@@ -66,7 +57,7 @@ export async function middleware(request) {
     return NextResponse.redirect(url);
   }
 
-  return supabaseResponse;
+  return NextResponse.next();
 }
 
 export const config = {
